@@ -1,0 +1,300 @@
+/* Correção do alinhamento do ion-datetime + tema Azul/Roxo/Preto mantido */
+ion-content {
+    --background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #312e81 100%);
+    font-family: 'Inter', 'Roboto', sans-serif;
+    color: #e2e8f0;
+}
+
+/* Efeito de fundo */
+ion-content::before {
+    content: '';
+    position: absolute;
+    top: 0; 
+    left: 0; 
+    right: 0; 
+    bottom: 0;
+    background: 
+      radial-gradient(circle at 20% 80%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Cabeçalho */
+ion-header ion-toolbar {
+    --background: #1e293b;
+    --color: #c7d2fe;
+    border-bottom: 3px solid #6366f1;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
+}
+
+ion-title {
+    /* ADICIONADO: Centraliza o texto do título */
+    text-align: center;
+    /* Garante que o título use toda a largura da toolbar para centralização efetiva */
+    width: 100%; 
+    
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Cartão de filtro e gráficos */
+ion-card {
+    margin: 18px;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #1e293b, #312e81);
+    box-shadow: 
+      0 8px 25px rgba(99, 102, 241, 0.25),
+      0 0 20px rgba(139, 92, 246, 0.15),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    transition: all 0.3s ease;
+}
+
+ion-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 
+      0 16px 35px rgba(99, 102, 241, 0.35),
+      0 0 30px rgba(139, 92, 246, 0.25);
+}
+
+/* Cabeçalho do card de filtro (Primeiro card) */
+ion-card:first-of-type ion-card-header {
+    background: linear-gradient(90deg, #63e8f1, #8b5cf6);
+    padding: 16px;
+    text-align: center;
+}
+
+ion-card-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: white;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+/* Cabeçalhos dos cards de GRÁFICO (Estilo genérico) */
+ion-card:has(canvas) ion-card-header {
+    background: linear-gradient(90deg, #1e293b, #1e293b); /* Fundo discreto */
+    padding: 16px;
+    text-align: center;
+    border-bottom: 2px solid #6366f1;
+}
+
+/* Canvas dos gráficos */
+ion-card canvas {
+    width: 100% !important;
+    height: 300px !important;
+    display: block;
+}
+
+/* === ESTILOS PARA OS CARDS DE STATUS (EMPILHADOS) === */
+
+.status-card {
+    /* O estilo de card agora usa a largura total por padrão */
+    --background: var(--ion-color-base); 
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    padding: 0;
+    margin: 18px; /* Usa margem padrão do ion-card para espaçamento vertical */
+    border: 3px solid transparent; 
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); 
+    overflow: hidden;
+}
+
+/* Definição das cores DINÂMICAS do GRADIENTE para o CARD */
+.status-card[color="success"] { 
+    --ion-color-base: linear-gradient(135deg, #10b981, #34d399); /* Verde (Bom) */
+}
+.status-card[color="warning"] {
+    --ion-color-base: linear-gradient(135deg, #f59e0b, #fbbf24); /* Amarelo/Laranja (Médio/Atenção) */
+}
+.status-card[color="danger"] {
+    --ion-color-base: linear-gradient(135deg, #ef4444, #f87171); /* Vermelho (Ruim) */
+}
+
+/* Estado Ativo (quando o gráfico está aberto) */
+.status-card.active {
+    transform: scale(1.02); /* Escala ligeiramente para destaque */
+    border-color: white; 
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.4), 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.status-card:hover {
+    transform: translateY(-4px); 
+}
+
+.status-card ion-card-header {
+    padding: 12px 8px 0;
+    background: none; 
+    text-align: center; /* CENTRALIZA O TÍTULO DO CARD */
+}
+
+.status-card ion-card-title {
+    font-size: 1rem;
+    color: #f0f9ff;
+    text-shadow: none;
+    text-align: center; /* CENTRALIZA O TÍTULO */
+}
+
+.status-card ion-card-content {
+    padding: 0 8px 12px;
+    text-align: center; /* CENTRALIZA TODO O CONTEÚDO DO CARD */
+}
+
+/* ESTILO DO TEXTO DO VALOR */
+.status-value {
+    font-size: 2.2rem;
+    font-weight: 800;
+    line-height: 1.1;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    transition: color 0.3s ease;
+    text-align: center; /* CENTRALIZA O VALOR */
+}
+
+/* Definição das cores SOLTAS para o TEXTO do valor (usando classes) */
+.status-value.cor-success {
+    color: #34d399 !important; /* Verde */
+}
+
+.status-value.cor-warning {
+    color: #fbbf24 !important; /* Amarelo/Laranja */
+}
+
+.status-value.cor-danger {
+    color: #f87171 !important; /* Vermelho */
+}
+
+.status-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-top: 4px;
+    color: #e5e7eb;
+    text-align: center; /* CENTRALIZA O STATUS */
+}
+
+.status-card ion-icon {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    font-size: 1.2rem;
+    opacity: 0.6;
+    color: #f0f9ff;
+}
+
+/* === CORREÇÃO DO ALINHAMENTO DO DATETIME (Restante do CSS) === */
+ion-item {
+    --background: rgba(30, 41, 59, 0.7);
+    --border-radius: 14px;
+    margin: 14px 0;
+    --padding-start: 16px;
+    --inner-padding-end: 16px;
+    --inner-border-width: 0;
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    min-height: 56px;
+}
+
+/* Remove qualquer sobreposição interna */
+ion-item::part(native) {
+ padding-left: 0 !important;
+padding-right: 0 !important;
+}
+
+/* Força o label flutuante a não sobrepor o datetime */
+ion-label[position="floating"] {
+ transform: translateY(-12px) scale(0.85) !important;
+ transform-origin: left top;
+ color: #a5b4fc !important;
+ font-weight: 600 !important;
+ font-size: 0.85rem !important;
+padding-left: 4px;
+padding-right: 4px;
+ background: linear-gradient(180deg, transparent 50%, rgba(30, 41, 59, 0.7) 50%);
+ z-index: 1;
+}
+
+/* Garante que o datetime fique abaixo do label */
+ion-datetime {
+ --color: #e0e7ff;
+--placeholder-color: #94a3b8;
+ font-weight: 500;
+ padding-top: 8px;
+ padding-bottom: 8px;
+width: 100%;
+margin-top: 8px;
+}
+
+/* Botão */
+ion-button {
+ margin: 18px 0 10px;
+--border-radius: 14px;
+ --background: linear-gradient(45deg, #6366f1, #8b5cf6);
+ --color: white;
+ --box-shadow: 0 6px 16px rgba(99, 102, 241, 0.4);
+ text-transform: none;
+font-weight: 600;
+ height: 50px;
+ font-size: 1.05rem;
+ letter-spacing: 0.6px;
+}
+
+ion-button:hover {
+ --background: linear-gradient(45deg, #4f46e5, #7c3aed);
+ --box-shadow: 0 8px 20px rgba(124, 58, 237, 0.5);
+transform: translateY(-2px);
+}
+
+/* Sem dados */
+ion-text[color="medium"] p {
+ text-align: center;
+ font-size: 1.15rem;
+ color: #94a3b8;
+background: rgba(30, 41, 59, 0.6);
+ padding: 28px 20px;
+ border-radius: 18px;
+ margin: 32px 18px;
+ box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+ border: 1px dashed rgba(139, 92, 246, 0.3);
+backdrop-filter: blur(6px);
+}
+
+/* Responsividade */
+@media (max-width: 480px) {
+ion-card {
+ margin: 12px;
+ }
+ 
+ion-card canvas {
+ height: 250px !important;
+ }
+}
+
+/* Animação */
+@keyframes fadeInUp {
+ from { 
+ opacity: 0; 
+ transform: translateY(25px); 
+ }
+ to { 
+opacity: 1; 
+ transform: translateY(0); 
+ }
+}
+/* === Ícone junto com o título do Dashboard === */
+ion-title ion-icon {
+    vertical-align: -3px; /* Alinha verticalmente com o texto */
+    margin-right: 8px;      /* Espaçamento entre ícone e texto */
+    font-size: 1.3rem;      /* Ajusta o tamanho do ícone, se necessário */
+    margin-right: -6px;
+
+  }
+  ion-header {
+    margin-top: 60px !important;
+    
+  }

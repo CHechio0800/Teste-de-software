@@ -1,0 +1,106 @@
+<ion-content [fullscreen]="true">
+  
+  <ion-header>
+    <ion-toolbar>
+      <ion-title>
+        <ion-icon name="water-outline"></ion-icon>
+        HidroClean
+      </ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-card>
+    <ion-card-header>
+      
+    </ion-card-header>
+    <ion-card-content>
+      <ion-item>
+        <ion-label position="floating"></ion-label>
+        <ion-datetime display-format="YYYY-MM-DD" [(ngModel)]="dataSelecionada" presentation="date"></ion-datetime>
+      </ion-item>
+      <ion-button expand="block" color="primary" (click)="buscarPorData()">
+        Buscar dados
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <ng-container *ngIf="dados.length > 0">
+    
+    <!-- CARD VOLUME DE ÁGUA -->
+    <ion-card class="status-card" [class.active]="graficoVisivel === 'volume'" 
+              (click)="alternarGrafico('volume')" [color]="getStatus('volume').cor">
+      <ion-card-header>
+        <ion-card-title>Volume de Água </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="status-value" [ngClass]="'cor-' + getStatus('volume').cor">
+          {{ getStatus('volume').valor.toFixed(1) }}  
+        </div>
+        <p class="status-label">{{ getStatus('volume').status }}</p>
+        <ion-icon name="analytics-outline"></ion-icon>
+      </ion-card-content>
+    </ion-card>
+    <ion-card *ngIf="graficoVisivel === 'volume'">
+      <ion-card-header>
+        <ion-card-title>Histórico - Volume de Água (cm)</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <canvas #graficoVolume></canvas>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- CARD TURBIDEZ -->
+    <ion-card class="status-card" [class.active]="graficoVisivel === 'turbidez'" 
+              (click)="alternarGrafico('turbidez')" [color]="getStatus('turbidez').cor">
+      <ion-card-header>
+        <ion-card-title>Turbidez</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="status-value" [ngClass]="'cor-' + getStatus('turbidez').cor">
+          {{ getStatus('turbidez').valor.toFixed(2) }}
+        </div>
+        <p class="status-label">{{ getStatus('turbidez').status }}</p>
+        <ion-icon name="analytics-outline"></ion-icon>
+      </ion-card-content>
+    </ion-card>
+    <ion-card *ngIf="graficoVisivel === 'turbidez'">
+      <ion-card-header>
+        <ion-card-title>Histórico - Turbidez</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <canvas #graficoTurbidez></canvas>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- CARD QUALIDADE DA ÁGUA -->
+    <ion-card class="status-card" [class.active]="graficoVisivel === 'qualidade'" 
+              (click)="alternarGrafico('qualidade')" [color]="getStatus('tds').cor">
+      <ion-card-header>
+        <ion-card-title>Qualidade da Água</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="status-value" [ngClass]="'cor-' + getStatus('tds').cor">
+          {{ getStatus('tds').valor.toFixed(0) }}
+        </div>
+        <p class="status-label">{{ getStatus('tds').status }}</p>
+        <ion-icon name="analytics-outline"></ion-icon>
+      </ion-card-content>
+    </ion-card>
+    <ion-card *ngIf="graficoVisivel === 'qualidade'">
+      <ion-card-header>
+        <ion-card-title>Histórico - Qualidade da Água (TDS)</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <canvas #graficoQualidade></canvas>
+      </ion-card-content>
+    </ion-card>
+
+  </ng-container>
+
+  <ng-container *ngIf="dados.length === 0">
+    <ion-text color="medium">
+      <p class="ion-text-center">Nenhum dado disponível para esta data ou em tempo real.</p>
+    </ion-text>
+  </ng-container>
+
+</ion-content>
